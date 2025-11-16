@@ -1,0 +1,56 @@
+{
+  "name": "Example Project",
+  "$jellyspecversion": "v1.0.0",
+  "shortname": "fuelPrices",
+  "runtime": "python312",
+  "entrypoint": "Example",
+  "description": "Local fuel prices",
+  "requirements": {
+    "requestType": "GET",
+    "inputType": null,
+    "outputType": "JSON",
+    "queryParams": [
+      {
+        "name": "fuel",
+        "description": "The specific fuel type petrol/ diesel",
+        "type": "string",
+        "required": false,
+        "default": "All"
+      },
+      {
+        "name": "latitude",
+        "description": "The latitude of the target location.",
+        "type": "number",
+        "required": true,
+        "example": 51.442828
+      },
+      {
+        "name": "longitude",
+        "description": "The longitude of the target location.",
+        "type": "number",
+        "required": true,
+        "example": -2.617348
+      }
+    ],
+    "outputSchema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "title": "Local Fuel Prices Report",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "raw_content": {
+          "type": "string"
+        },
+        "content_type": {
+          "type": "string"
+        },
+        "document_name": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "tags": ["fuel_prices", "location_services"]
+}
